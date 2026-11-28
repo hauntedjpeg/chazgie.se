@@ -91,7 +91,7 @@ export function BeforeAfterSlider({
               />
               <span
                 aria-hidden="true"
-                className="relative flex size-10 items-center justify-center rounded-full bg-white text-neutral-900 shadow-lg ring-1 ring-black/10 transition-shadow group-has-focus-visible/thumb:ring-3 group-has-focus-visible/thumb:ring-ring-brand group-data-dragging/thumb:shadow-xl"
+                className="relative flex size-10 items-center justify-center rounded-full bg-white text-neutral-900 shadow-lg ring-1 ring-black/10 transition-shadow group-has-focus-visible/thumb:shadow-[0_0_0_3px_#111,0_0_0_6px_#fff] group-data-dragging/thumb:shadow-xl"
               >
                 <SiChevronLeft className="size-3.5" />
                 <SiChevronRight className="size-3.5" />

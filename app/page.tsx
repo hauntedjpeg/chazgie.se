@@ -1,10 +1,69 @@
+import { SiArrowRight, SiMail } from "stera-icons"
+
+import { ButtonLink } from "@/components/site/button-link"
 import { Container } from "@/components/site/container"
+import { ProjectGrid } from "@/components/site/project-card"
+import { getFeaturedProjects } from "@/lib/projects"
 import { site } from "@/lib/site"
 
 export default function HomePage() {
+  const featured = getFeaturedProjects()
+
   return (
-    <Container className="py-24">
-      <h1 className="font-heading st-hero-sm text-ink">{site.name}</h1>
-    </Container>
+    <>
+      <Container className="pt-20 pb-24 md:pt-32 md:pb-32">
+        <h1 className="flex max-w-4xl flex-col gap-4">
+          <span className="st-label-lg-medium text-ink-subtler">
+            {site.name} · {site.location}
+          </span>
+          <span className="font-heading st-hero-sm text-balance text-ink md:st-hero-md">
+            Product designer working at the seam of design and code.
+          </span>
+        </h1>
+        <p className="mt-8 max-w-2xl st-body-lg text-pretty text-ink-subtle">
+          {site.bio[0]}
+        </p>
+      </Container>
+
+      <section aria-labelledby="featured-heading">
+        <Container className="flex flex-col gap-10">
+          <div className="flex items-end justify-between gap-4">
+            <h2
+              id="featured-heading"
+              className="font-heading st-heading-lg text-ink"
+            >
+              Selected work
+            </h2>
+            <ButtonLink href="/work" variant="ghost" size="sm">
+              All projects
+              <SiArrowRight data-icon="inline-end" />
+            </ButtonLink>
+          </div>
+          <ProjectGrid projects={featured} headingLevel="h3" />
+        </Container>
+      </section>
+
+      <section aria-labelledby="contact-heading" className="mt-32">
+        <Container>
+          <div className="flex flex-col items-start gap-6 rounded-3xl bg-surface-subtle p-8 inset-ring inset-ring-border-subtle md:flex-row md:items-center md:justify-between md:p-12">
+            <div className="flex flex-col gap-2">
+              <h2
+                id="contact-heading"
+                className="font-heading st-heading-lg text-ink"
+              >
+                Let’s work together
+              </h2>
+              <p className="st-body-lg text-ink-subtle">
+                Open to product design and design systems roles and projects.
+              </p>
+            </div>
+            <ButtonLink href={`mailto:${site.email}`} variant="brand" size="lg">
+              <SiMail data-icon="inline-start" />
+              Get in touch
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+    </>
   )
 }
