@@ -1,26 +1,53 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "./ui/index.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Site-level layout tokens. Colors and type come from ./ui. */
+@theme {
+  --container-content: 72rem;
+  --container-prose: 42rem;
+  --container-wide: 56rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  ::selection {
+    @apply bg-surface-brand text-ink-onbrand;
+  }
+
+  /* Text links get the same focus halo as Stera controls. */
+  a:focus-visible {
+    @apply rounded-sm ring-3 ring-ring-brand forced-focus outline-none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-content);
+  padding-inline: --spacing(5);
+
+  @media (width >= 48rem) {
+    padding-inline: --spacing(8);
+  }
+}
+
+/* Respect reduced motion everywhere, including Stera and tw-animate-css. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
