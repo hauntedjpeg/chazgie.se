@@ -29,6 +29,7 @@
     "@content-collections/core": "^0.15.3",
     "@content-collections/next": "^0.2.11",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

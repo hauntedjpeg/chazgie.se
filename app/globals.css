@@ -36,6 +36,128 @@
   }
 }
 
+/*
+ * MDX article body. A named-line grid gives every child the text column by
+ * default; [data-width="wide"] and [data-width="full"] break out of it.
+ */
+.prose-mdx {
+  --gutter: --spacing(5);
+  --prose: min(var(--container-prose), 100% - var(--gutter) * 2);
+  --wide-extra: calc((var(--container-wide) - var(--container-prose)) / 2);
+
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [wide-start] minmax(0, var(--wide-extra))
+    [content-start] var(--prose)
+    [content-end] minmax(0, var(--wide-extra))
+    [wide-end] minmax(var(--gutter), 1fr)
+    [full-end];
+  row-gap: --spacing(6);
+
+  @media (width >= 48rem) {
+    --gutter: --spacing(8);
+  }
+
+  & > * {
+    grid-column: content;
+    min-width: 0;
+  }
+
+  & > [data-width="wide"] {
+    grid-column: wide;
+  }
+
+  & > [data-width="full"] {
+    grid-column: full;
+    margin-block: --spacing(6);
+  }
+
+  & > [data-width="wide"],
+  & > figure,
+  & > [data-slot="callout"] {
+    margin-block: --spacing(2);
+  }
+
+  & > h2,
+  & > h3,
+  & > h4 {
+    margin-bottom: calc(--spacing(2) * -1);
+  }
+
+  & > p,
+  & > ul,
+  & > ol {
+    @apply st-body-lg text-pretty text-ink-subtle;
+  }
+
+  & > p:first-child {
+    @apply st-heading-sm font-sans text-ink;
+  }
+
+  & strong {
+    @apply font-semibold text-ink;
+  }
+
+  & > ul,
+  & > ol {
+    padding-left: 1.25em;
+
+    & > li + li {
+      margin-top: 0.5em;
+    }
+
+    & > li::marker {
+      @apply text-ink-subtlest;
+    }
+  }
+
+  & > ul {
+    list-style-type: disc;
+  }
+
+  & > ol {
+    list-style-type: decimal;
+  }
+
+  & > blockquote {
+    @apply border-l-2 border-border-brand pl-5 st-heading-sm text-ink;
+  }
+
+  & > hr {
+    @apply my-6 border-border-subtle;
+  }
+
+  & :not(pre) > code {
+    @apply rounded-md bg-surface-muted px-1.5 py-0.5 st-mono-sm text-ink;
+  }
+
+  & > pre {
+    @apply overflow-x-auto rounded-xl bg-surface-muted p-5 st-mono-sm text-ink;
+  }
+
+  & table {
+    @apply w-full border-collapse text-left st-body-md;
+  }
+
+  & th {
+    @apply bg-surface-subtle st-label-md-medium text-ink;
+  }
+
+  & th,
+  & td {
+    @apply border-b border-border-subtle px-4 py-3;
+  }
+
+  & tr:last-child td {
+    border-bottom: 0;
+  }
+
+  & td {
+    @apply text-ink-subtle tabular-nums;
+  }
+}
+
 /* Respect reduced motion everywhere, including Stera and tw-animate-css. */
 @media (prefers-reduced-motion: reduce) {
   html {
