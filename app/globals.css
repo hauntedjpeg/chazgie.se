@@ -108,7 +108,7 @@
     }
 
     & > li::marker {
-      @apply text-ink-subtlest;
+      @apply text-ink-subtler;
     }
   }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
 import { SiArrowLeft, SiArrowRight, SiArrowUpRight } from "stera-icons"
 
 import { MdxBody } from "@/components/mdx/mdx-components"
@@ -42,9 +43,33 @@ export async function generateMetadata({
   }
 }
 
-export default async function ProjectPage({
-  params,
-}: PageProps<"/work/[slug]">) {
+/**
+ * `params` is URL data, so it can't be part of the shared App Shell. The body
+ * sits behind Suspense; links into case studies use prefetch={true}, so the
+ * (fully static) page arrives before the click and the fallback rarely shows.
+ */
+export default function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+  return (
+    <Suspense fallback={<ProjectFallback />}>
+      <Project params={params} />
+    </Suspense>
+  )
+}
+
+function ProjectFallback() {
+  return (
+    <div aria-busy="true" className="min-h-[80vh] pt-12 md:pt-20">
+      <Container className="flex flex-col gap-6">
+        <span className="sr-only">Loading case study…</span>
+        <div className="h-5 w-24 rounded-md bg-surface-muted" />
+        <div className="h-16 w-2/3 rounded-xl bg-surface-muted" />
+        <div className="aspect-[16/10] w-full rounded-3xl bg-surface-muted" />
+      </Container>
+    </div>
+  )
+}
+
+async function Project({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const project = getProject(slug)
   if (!project) notFound()
@@ -86,13 +111,13 @@ export default async function ProjectPage({
           <dl className="grid grid-cols-2 gap-x-8 gap-y-5 border-t border-border-subtle pt-6 sm:grid-cols-4">
             {meta.map((item) => (
               <div key={item.label} className="flex flex-col gap-1">
-                <dt className="st-label-sm text-ink-subtlest">{item.label}</dt>
+                <dt className="st-label-sm text-ink-subtler">{item.label}</dt>
                 <dd className="st-label-md-medium text-ink">{item.value}</dd>
               </div>
             ))}
             {project.links?.length ? (
               <div className="flex flex-col gap-1">
-                <dt className="st-label-sm text-ink-subtlest">Links</dt>
+                <dt className="st-label-sm text-ink-subtler">Links</dt>
                 <dd>
                   <ul className="flex flex-col gap-1">
                     {project.links.map((link) => (
@@ -183,10 +208,11 @@ function AdjacentLink({
   return (
     <Link
       href={href}
+      prefetch
       rel={isNext ? "next" : "prev"}
       className={`group/adjacent flex flex-col gap-1 rounded-2xl p-5 inset-ring inset-ring-border-subtle transition-colors hover:bg-surface-hover ${isNext ? "items-end text-right sm:col-start-2" : ""}`}
     >
-      <span className="inline-flex items-center gap-1 st-label-sm text-ink-subtlest">
+      <span className="inline-flex items-center gap-1 st-label-sm text-ink-subtler">
         {isNext ? null : <SiArrowLeft className="size-3.5" />}
         {direction} project
         {isNext ? <SiArrowRight className="size-3.5" /> : null}

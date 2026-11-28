@@ -35,7 +35,7 @@ export function Heading({
         <a
           href={`#${id}`}
           aria-label={`Link to section: ${textContent(children)}`}
-          className="ml-2 inline-flex translate-y-0.5 items-center align-middle text-ink-subtlest opacity-0 transition-opacity group-hover/heading:opacity-100 hover:text-ink-brand focus-visible:opacity-100"
+          className="ml-2 inline-flex translate-y-0.5 items-center align-middle text-ink-subtler opacity-0 transition-opacity group-hover/heading:opacity-100 hover:text-ink-brand focus-visible:opacity-100"
         >
           <SiHash className="size-[0.7em]" />
         </a>

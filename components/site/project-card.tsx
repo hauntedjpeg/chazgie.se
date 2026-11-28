@@ -39,19 +39,20 @@ export function ProjectCard({
           <Heading className="font-heading st-heading-sm text-ink">
             <Link
               href={`/work/${project.slug}`}
+              prefetch
               className="rounded-sm transition-colors group-hover/card:text-ink-brand after:absolute after:inset-0 after:rounded-2xl focus-visible:ring-0 focus-visible:after:ring-3 focus-visible:after:ring-ring-brand"
             >
               {project.title}
             </Link>
           </Heading>
-          <span className="shrink-0 st-mono-sm text-ink-subtlest">
+          <span className="shrink-0 st-mono-sm text-ink-subtler">
             {project.year}
           </span>
         </div>
         <p className="st-body-md text-pretty text-ink-subtler">
           {project.summary}
         </p>
-        <p className="st-label-sm text-ink-subtlest">
+        <p className="st-label-sm text-ink-subtler">
           {project.role.join(" · ")}
           {project.draft ? " · Draft" : null}
         </p>

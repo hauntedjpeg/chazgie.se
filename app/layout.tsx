@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider storageKey="theme">
           <a
             href="#main"
-            className="sr-only z-50 rounded-lg bg-surface px-4 py-2 st-label-md-medium text-ink shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+            className="fixed top-3 left-3 z-50 -translate-y-20 rounded-lg bg-surface-inverse px-4 py-2 st-label-md-medium text-ink-oninverse shadow-lg transition-transform focus:translate-y-0"
           >
             Skip to content
           </a>

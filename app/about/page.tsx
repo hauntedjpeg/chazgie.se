@@ -42,7 +42,7 @@ export default function AboutPage() {
                 <h3 className="st-label-lg-medium text-ink">
                   {item.role}, {item.company}
                 </h3>
-                <p className="st-mono-sm text-ink-subtlest sm:row-span-2 sm:text-right">
+                <p className="st-mono-sm text-ink-subtler sm:row-span-2 sm:text-right">
                   {item.period}
                 </p>
                 <p className="st-body-md text-ink-subtler">{item.summary}</p>

@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# chazgie.se
 
-## Getting Started
+Portfolio site for Chaz Giese. Next.js (App Router) with case studies written in MDX, styled with [Stera UI](https://ui.stera.sh) and [Stera Icons](https://stera.sh).
 
-First, run the development server:
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000 (drafts are visible here)
+pnpm build      # production build (drafts are hidden)
+pnpm lint
+pnpm typecheck
+pnpm format
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Add a case study
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create `content/projects/<slug>.mdx`. The filename becomes the URL: `/work/<slug>`. Use lowercase-kebab-case.
+2. Put images in `public/projects/<slug>/`.
+3. That's it. The page, its Open Graph image and its sitemap entry are generated at build time.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Frontmatter is validated by Zod in [`content-collections.ts`](content-collections.ts), and an invalid file fails the build:
 
-## Learn More
+```yaml
+---
+title: Project name
+summary: One or two sentences. Used on cards and as the meta description.
+role: [Product design, Front-end]
+company: Example Co. # optional
+year: 2025
+cover: /projects/<slug>/cover.png
+coverAlt: Describe the cover image.
+featured: true # optional, default false; featured projects appear on the home page
+order: 1 # manual sort, ascending
+tags: [Design systems] # optional
+links: # optional
+  - label: Live site
+    href: https://example.com
+draft: true # optional; hidden in production builds
+---
+```
 
-To learn more about Next.js, take a look at the following resources:
+### MDX components
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+You can use these components in any project file without importing them:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Component           | Usage                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `Image`             | `<Image src="/projects/x/a.png" alt="…" caption="…" fullBleed />` (dimensions are read from the file)           |
+| `Gallery`           | `<Gallery cols={2} caption="…"><Image …/><Image …/></Gallery>`                                                  |
+| `Figure`            | `<Figure caption="…" width="wide">…</Figure>`                                                                   |
+| `Callout`           | `<Callout title="…" variant="brand">…</Callout>` (`default`, `brand`, `accent`, `success`, `warning`, `danger`) |
+| `BeforeAfter`       | `<BeforeAfter before="…" beforeAlt="…" after="…" afterAlt="…" />` (supports keyboard and pointer)               |
+| `StatGrid` / `Stat` | `<StatGrid><Stat value="+31%" label="Signup completion" /></StatGrid>`                                          |
+| `Embed`             | `<Embed src="https://…" title="…" ratio={16 / 9} />` (`title` is required)                                      |
 
-## Deploy on Vercel
+`##`–`####` headings get anchor links automatically. GitHub-flavored Markdown (tables, task lists) is supported.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/                  routes, metadata, sitemap, robots, OG images
+app/ui/               Stera UI style partials (colors, typography)
+components/ui/        Stera UI registry components (add more with `pnpm dlx stera-ui@latest add <name>`)
+components/mdx/       components available inside MDX
+components/site/      header, footer, cards, theme toggle
+content/projects/     case studies (MDX)
+lib/                  content queries, site config, helpers
+```
+
+Site copy (bio, experience, links) lives in [`lib/site.ts`](lib/site.ts).
+
+## Deploy
+
+The site deploys to Vercel with no extra configuration. Set `NEXT_PUBLIC_SITE_URL` if the production domain isn't `https://chazgie.se`.
