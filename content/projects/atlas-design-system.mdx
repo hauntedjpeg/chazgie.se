@@ -1,0 +1,92 @@
+---
+title: Atlas Design System
+summary: Rebuilding a fragmented component library into one token-driven system shared by design and engineering.
+role: [Product design, Design systems, Front-end]
+company: Example Co.
+year: 2025
+cover: /projects/atlas-design-system/cover.png
+coverAlt: A grid of six component cards from the Atlas design system on a blue gradient.
+featured: true
+order: 1
+tags: [Design systems, Tokens, Accessibility]
+links:
+  - label: Component docs
+    href: https://example.com/atlas
+---
+
+Atlas started as an audit. Four product teams were shipping four slightly different buttons, and every rebrand meant a month of find-and-replace. This case study covers how we turned that into a single system with shared tokens, documented components and a contribution model people actually used.
+
+<Callout title="Placeholder content">
+  This is sample copy. Replace it with your own story, or delete this file and
+  add a new one in `content/projects`.
+</Callout>
+
+## The problem
+
+The product had grown through acquisitions. Each surface had its own palette, spacing scale and component quirks, and none of it was written down.
+
+<Image
+  src="/projects/atlas-design-system/audit.png"
+  alt="A dashboard mockup used during the interface audit."
+  caption="The audit started with screenshots of every surface, grouped by pattern."
+/>
+
+### What we measured
+
+- How many distinct button, input and card styles were in production
+- How long a small visual change took to ship across products
+- Where accessibility failures clustered
+
+## Approach
+
+We worked in three passes: tokens first, then primitives, then the composed patterns teams kept rebuilding.
+
+<Gallery cols={2} caption="Token scales and the first wave of components.">
+  <Image
+    src="/projects/atlas-design-system/tokens.png"
+    alt="A grid of token swatches."
+  />
+  <Image
+    src="/projects/atlas-design-system/components.png"
+    alt="A sheet of base components."
+  />
+</Gallery>
+
+### Before and after
+
+Drag the handle, or focus it and use the arrow keys, to compare the old settings screen with the rebuilt one.
+
+<BeforeAfter
+  before="/projects/atlas-design-system/before.png"
+  beforeAlt="The settings screen before the redesign, in flat grey."
+  after="/projects/atlas-design-system/after.png"
+  afterAlt="The settings screen rebuilt with Atlas components."
+/>
+
+## Outcomes
+
+<StatGrid>
+  <Stat value="4 → 1" label="Component libraries in production" />
+  <Stat value="62%" label="Less time to ship a visual change" />
+  <Stat value="0" label="Critical a11y issues in core flows" />
+</StatGrid>
+
+<Callout variant="success" title="What stuck">
+  The contribution model mattered more than the components. Teams that could
+  propose changes kept using the system.
+</Callout>
+
+## Prototype
+
+<Embed
+  src="/projects/atlas-design-system/prototype.html"
+  title="Interactive prototype of the Atlas button component"
+  ratio={16 / 9}
+/>
+
+<Image
+  src="/projects/atlas-design-system/after.png"
+  alt="The rebuilt settings screen, shown full width."
+  caption="The finished settings screen."
+  fullBleed
+/>
