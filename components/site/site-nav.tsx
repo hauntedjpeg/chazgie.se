@@ -24,19 +24,19 @@ import {
   MenubarSeparator,
   MenubarShortcut,
   MenubarTrigger,
+  menubarTriggerClass,
 } from "@/components/ui/menubar"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-import { LocalTime } from "./local-time"
+import { ClockMenu } from "./clock-menu"
 import { SiteSearch } from "./site-search"
 import { themeOptions } from "./theme-options"
 
 export type NavProject = { slug: string; title: string }
 
-const triggerClass =
-  "text-ink-subtler data-active:text-ink data-popup-open:text-ink"
-const linkClass = "cursor-pointer aria-[current=page]:bg-surface-muted"
+const triggerClass = ""
+const linkClass = "cursor-pointer"
 
 const subscribe = () => () => {}
 
@@ -88,7 +88,7 @@ export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
   return (
     <nav
       aria-label="Main"
-      className="flex w-full items-center gap-1 rounded-full bg-surface px-2 py-1 shadow-xs ring-1 ring-border forced-stroke"
+      className="group/menubar flex w-lg items-center gap-1 rounded-full bg-surface px-2 py-1 shadow-xs ring-1 ring-border forced-stroke"
     >
       <Menubar
         aria-label="Main"
@@ -97,7 +97,7 @@ export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
         {/* 1. Site options */}
         <MenubarMenu>
           <MenubarTrigger
-            className={cn(triggerClass, "px-2")}
+            className={cn(triggerClass, "py-1.5")}
             aria-label="Site options"
           >
             <SiOverlappingCircles className="size-5" />
@@ -238,12 +238,12 @@ export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
       </Menubar>
 
       {/* Right side: search + visitor's local time */}
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ml-auto flex items-center">
         <SiteSearch
           projects={projects}
-          className="flex items-center rounded-full p-2 text-ink-subtler outline-hidden hover:bg-alpha-3 hover:text-ink focus-visible:ring-3 focus-visible:ring-ring"
+          className={cn(menubarTriggerClass, "px-2.5")}
         />
-        <LocalTime className="px-2.5 st-label-md-medium whitespace-nowrap text-ink-subtler" />
+        <ClockMenu />
       </div>
     </nav>
   )

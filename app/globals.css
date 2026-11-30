@@ -7,8 +7,12 @@
   --container-content: 72rem;
   --container-prose: 42rem;
   --container-wide: 56rem;
+  /* The visitor's own OS UI font, for things that belong to their machine. */
+  --font-system:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   /* Height reserved for the fixed menubar; the desktop starts below it. */
-  --spacing-menubar: 4.75rem;
+  --spacing-menubar: 3.75rem;
 }
 
 @layer base {

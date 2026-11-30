@@ -26,7 +26,7 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
       data-slot="menubar"
       className={cn(
         // Base
-        "flex w-lg items-center rounded-full bg-surface py-1 px-2 shadow-xs ring-1 ring-border forced-stroke",
+        "group/menubar flex w-lg items-center rounded-full bg-surface py-1 px-2 shadow-xs ring-1 ring-border forced-stroke",
         className
       )}
       {...props}
@@ -50,6 +50,27 @@ function MenubarPortal({
   return <DropdownMenuPortal data-slot="menubar-portal" {...props} />
 }
 
+/**
+ * Menubar button look, shared with buttons that sit in the bar but open
+ * something other than a menu (search, the clock).
+ *
+ * The bar shows one highlight at a time. While any trigger in the nearest
+ * `group/menubar` has its popup open, that open trigger is the highlight and
+ * hover is ignored, so a resting pointer can't leave a second pill behind
+ * when the keyboard moves to another menu, and pills never overlap. Put
+ * `group/menubar` on any wrapper that holds extra triggers beside a Menubar.
+ */
+const menubarTriggerClass = cn(
+  // Base
+  "flex relative isolate items-center rounded-full px-2.5 py-2 st-label-md-medium text-ink outline-hidden select-none",
+  // Focus
+  "focus-visible:ring-3 focus-visible:ring-ring",
+  // Disabled
+  "data-disabled:pointer-events-none data-disabled:text-ink-disabled",
+  // Pseudo BG
+  "before:pointer-events-none before:absolute before:-inset-x-1 before:inset-y-0 before:-z-10 before:rounded-full before:bg-transparent hover:not-group-has-data-popup-open/menubar:before:bg-alpha-3 data-popup-open:before:bg-alpha-3 data-pressed:before:bg-alpha-3"
+)
+
 function MenubarTrigger({
   className,
   ...props
@@ -57,17 +78,7 @@ function MenubarTrigger({
   return (
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
-      className={cn(
-        // Base
-        "flex relative isolate items-center rounded-full px-2.5 py-2 st-label-md-medium text-ink outline-hidden select-none",
-        // Focus
-        "focus-visible:ring-3 focus-visible:ring-ring",
-        // Disabled
-        "data-disabled:pointer-events-none data-disabled:text-ink-disabled",
-        // Pseudo BG
-        "before:pointer-events-none before:absolute before:-inset-x-1 before:inset-y-0 before:-z-10 before:rounded-full before:bg-transparent hover:before:bg-alpha-3 data-popup-open:before:bg-alpha-3 data-pressed:before:bg-alpha-3",
-        className
-      )}
+      className={cn(menubarTriggerClass, className)}
       {...props}
     />
   )
@@ -169,4 +180,5 @@ export {
   MenubarSub,
   MenubarSubTrigger,
   MenubarSubContent,
+  menubarTriggerClass,
 }

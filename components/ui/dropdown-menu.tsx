@@ -106,7 +106,7 @@ function DropdownMenuItem({
         // Base
         "relative flex cursor-default items-start gap-2 overflow-hidden rounded-lg p-2 st-label-md text-ink outline-hidden select-none data-inset:pl-8",
         // Focus
-        "focus:bg-surface-brand focus:text-ink-onbrand",
+        "focus:bg-alpha-2",
         // Danger
         "not-data-[variant=danger]:focus:**:text-ink data-[variant=danger]:text-ink-danger data-[variant=danger]:focus:bg-surface-danger-subtle data-[variant=danger]:focus:text-ink-danger data-[variant=danger]:*:[svg]:text-ink-danger",
         // Disabled
@@ -195,11 +195,11 @@ function DropdownMenuSubTrigger({
         // Sizing
         "gap-2",
         // Animation
-        "data-open:bg-surface-hover data-open:text-ink data-popup-open:bg-surface-hover data-popup-open:text-ink",
+        "data-open:bg-alpha-2 data-open:text-ink data-popup-open:bg-alpha-2 data-popup-open:text-ink",
         // Variants
         "data-inset:pl-8",
         // Other
-        "cursor-default items-start focus:bg-surface-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "cursor-default items-start focus:bg-alpha-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -260,7 +260,7 @@ function DropdownMenuCheckboxItem({
         // Variants
         "data-inset:pl-8",
         // Other
-        "cursor-default items-start focus:bg-surface-hover focus:text-ink focus:**:text-ink data-disabled:pointer-events-none data-disabled:text-ink-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "cursor-default items-start focus:bg-alpha-2 focus:text-ink focus:**:text-ink data-disabled:pointer-events-none data-disabled:text-ink-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       checked={checked}
@@ -308,7 +308,7 @@ function DropdownMenuRadioItem({
         // Variants
         "data-inset:pl-8",
         // Other
-        "cursor-default items-start focus:bg-surface-hover focus:text-ink focus:**:text-ink data-disabled:pointer-events-none data-disabled:text-ink-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "cursor-default items-start focus:bg-alpha-2 focus:text-ink focus:**:text-ink data-disabled:pointer-events-none data-disabled:text-ink-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
