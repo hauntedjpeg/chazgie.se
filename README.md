@@ -79,6 +79,7 @@ Site copy (bio, experience, links) lives in [`lib/site.ts`](lib/site.ts).
 - **The URL is the focused window.** Clicking a window, closing it or cycling moves the URL to the window on top (`router.replace`). Opening one pushes its URL. Back and forward reopen windows.
 - **`children` owns URLs.** `app/page.tsx`, `app/about/page.tsx` and so on render nothing. They exist so metadata, OG images, the sitemap and real 404s keep working. `app/not-found.tsx` renders the "Not found" window.
 - **State** lives in [`components/os/window-store.ts`](components/os/window-store.ts): open, minimized, zoomed and stacking order per window, plus sizes and positions, which are saved in `localStorage`. The wallpaper choice is saved too and applied before first paint.
+- **Moving snaps to the edges.** Drag a window within 6px of its snap position and it snaps to 4px from that edge (`SNAP_DISTANCE` and `SNAP_GAP` in [`use-drag-resize.ts`](components/os/use-drag-resize.ts)). Keep dragging past it to move freely.
 - **Layout inside a window follows the window, not the viewport.** Use container-query variants (`@2xl:`, `@3xl:`) in window content instead of `sm:`/`md:`.
 - **Phones** (under 48rem) get one full-screen window at a time.
 

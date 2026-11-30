@@ -13,8 +13,27 @@ export const MIN_HEIGHT = 220
 const KEEP_VISIBLE = 96
 const TITLE_BAR = 44
 
+/** Gap a snapped window keeps from the desktop's edge. */
+const SNAP_GAP = 4
+/** How close (in px) an edge has to come to its snap position to snap. */
+const SNAP_DISTANCE = 6
+
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), Math.max(min, max))
+
+/**
+ * Snaps a window's span along one axis to whichever desktop edge it's
+ * nearest, SNAP_GAP in from it. Drag past the snap zone to move freely.
+ */
+function snap(start: number, size: number, limit: number) {
+  const near = SNAP_GAP
+  const far = limit - SNAP_GAP - size
+  const toNear = Math.abs(start - near)
+  const toFar = Math.abs(start - far)
+  if (toNear <= SNAP_DISTANCE && toNear <= toFar) return near
+  if (toFar <= SNAP_DISTANCE) return far
+  return start
+}
 
 function nextRect(
   mode: Mode,
@@ -27,12 +46,16 @@ function nextRect(
     return {
       ...start,
       x: clamp(
-        start.x + dx,
+        snap(start.x + dx, start.width, bounds.width),
         KEEP_VISIBLE - start.width,
         bounds.width - KEEP_VISIBLE
       ),
       // Never under the menubar, never so low the title bar is lost.
-      y: clamp(start.y + dy, 0, bounds.height - TITLE_BAR),
+      y: clamp(
+        snap(start.y + dy, start.height, bounds.height),
+        0,
+        bounds.height - TITLE_BAR
+      ),
     }
   }
 
