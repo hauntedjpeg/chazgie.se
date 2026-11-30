@@ -18,12 +18,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
+}: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params
   const project = getProject(slug)
   if (!project) return {}
 
-  const url = `/work/${project.slug}`
+  const url = `/projects/${project.slug}`
   return {
     title: project.title,
     description: project.summary,
@@ -48,7 +48,7 @@ export async function generateMetadata({
  * sits behind Suspense; links into case studies use prefetch={true}, so the
  * (fully static) page arrives before the click and the fallback rarely shows.
  */
-export default function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   return (
     <Suspense fallback={<ProjectFallback />}>
       <Project params={params} />
@@ -63,7 +63,7 @@ function ProjectFallback() {
         <span className="sr-only">Loading case study…</span>
         <div className="h-5 w-24 rounded-md bg-surface-muted" />
         <div className="h-16 w-2/3 rounded-xl bg-surface-muted" />
-        <div className="aspect-[16/10] w-full rounded-3xl bg-surface-muted" />
+        <div className="aspect-16/10 w-full rounded-3xl bg-surface-muted" />
       </Container>
     </div>
   )
@@ -86,11 +86,11 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
     <article className="pt-12 md:pt-20">
       <Container className="flex flex-col gap-10">
         <Link
-          href="/work"
+          href="/projects"
           className="inline-flex w-fit items-center gap-1.5 st-label-md-medium text-ink-subtler transition-colors hover:text-ink"
         >
           <SiArrowLeft className="size-4" />
-          All work
+          All projects
         </Link>
 
         <header className="flex flex-col gap-8">
@@ -174,7 +174,7 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
           >
             {prev ? (
               <AdjacentLink
-                href={`/work/${prev.slug}`}
+                href={`/projects/${prev.slug}`}
                 direction="Previous"
                 title={prev.title}
               />
@@ -183,7 +183,7 @@ async function Project({ params }: { params: Promise<{ slug: string }> }) {
             )}
             {next ? (
               <AdjacentLink
-                href={`/work/${next.slug}`}
+                href={`/projects/${next.slug}`}
                 direction="Next"
                 title={next.title}
               />

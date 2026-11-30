@@ -15,8 +15,8 @@ export default function NotFound() {
           <SiArrowLeft data-icon="inline-start" />
           Back home
         </ButtonLink>
-        <ButtonLink href="/work" variant="outline">
-          See the work
+        <ButtonLink href="/projects" variant="outline">
+          See the projects
         </ButtonLink>
       </div>
     </Container>

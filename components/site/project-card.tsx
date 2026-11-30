@@ -38,7 +38,7 @@ export function ProjectCard({
         <div className="flex items-baseline justify-between gap-4">
           <Heading className="font-heading st-heading-sm text-ink">
             <Link
-              href={`/work/${project.slug}`}
+              href={`/projects/${project.slug}`}
               prefetch
               className="rounded-sm transition-colors group-hover/card:text-ink-brand after:absolute after:inset-0 after:rounded-2xl focus-visible:ring-0 focus-visible:after:ring-3 focus-visible:after:ring-ring-brand"
             >

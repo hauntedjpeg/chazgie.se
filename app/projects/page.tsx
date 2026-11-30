@@ -6,17 +6,17 @@ import { ProjectGrid } from "@/components/site/project-card"
 import { getProjects } from "@/lib/projects"
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Projects",
   description: "Selected product design and design systems case studies.",
-  alternates: { canonical: "/work" },
+  alternates: { canonical: "/projects" },
 }
 
-export default function WorkPage() {
+export default function ProjectsPage() {
   const projects = getProjects()
 
   return (
     <Container className="flex flex-col gap-16 pt-16 md:pt-24">
-      <PageHeader title="Work">
+      <PageHeader title="Projects">
         <p>Case studies in product design, design systems and front-end.</p>
       </PageHeader>
       {projects.length > 0 ? (

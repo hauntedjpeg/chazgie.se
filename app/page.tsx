@@ -32,9 +32,9 @@ export default function HomePage() {
               id="featured-heading"
               className="font-heading st-heading-lg text-ink"
             >
-              Selected work
+              Selected projects
             </h2>
-            <ButtonLink href="/work" variant="ghost" size="sm">
+            <ButtonLink href="/projects" variant="ghost" size="sm">
               All projects
               <SiArrowRight data-icon="inline-end" />
             </ButtonLink>
