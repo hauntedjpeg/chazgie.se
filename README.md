@@ -15,7 +15,7 @@ pnpm format
 
 ## Add a case study
 
-1. Create `content/projects/<slug>.mdx`. The filename becomes the URL: `/work/<slug>`. Use lowercase-kebab-case.
+1. Create `content/projects/<slug>.mdx`. The filename becomes the URL: `/projects/<slug>`. Use lowercase-kebab-case.
 2. Put images in `public/projects/<slug>/`.
 3. That's it. The page, its Open Graph image and its sitemap entry are generated at build time.
 
@@ -63,7 +63,7 @@ app/                  routes, metadata, sitemap, robots, OG images
 app/ui/               Stera UI style partials (colors, typography)
 components/ui/        Stera UI registry components (add more with `pnpm dlx stera-ui@latest add <name>`)
 components/mdx/       components available inside MDX
-components/site/      header, footer, cards, theme toggle
+components/site/      header, menubar nav, footer, cards
 content/projects/     case studies (MDX)
 lib/                  content queries, site config, helpers
 ```

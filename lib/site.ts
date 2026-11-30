@@ -15,10 +15,6 @@ export const site = {
     { label: "GitHub", href: "https://github.com/hauntedjpeg" },
     { label: "Dribbble", href: "https://dribbble.com/chazgiese" },
   ],
-  nav: [
-    { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
-  ],
   bio: [
     "I'm a product designer who works close to the code. I design interfaces, build the systems behind them, and ship the front-end when it helps the work move faster.",
     "Lately that has meant design systems, component libraries and icon sets, and the tools that keep design and engineering in sync.",
