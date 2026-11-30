@@ -8,6 +8,7 @@ import {
 import { Desktop } from "@/components/os/desktop"
 import { InlineScript } from "@/components/os/inline-script"
 import { wallpaperScript } from "@/components/os/wallpaper"
+import { windowRectsScript } from "@/components/os/window-store"
 import { WindowManager } from "@/components/os/window-manager"
 import { Header } from "@/components/site/header"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -87,6 +88,7 @@ export default function RootLayout({
     >
       <body className="h-full">
         <InlineScript html={wallpaperScript} />
+        <InlineScript html={windowRectsScript} />
         <ThemeProvider storageKey="theme">
           <a
             href="#main"

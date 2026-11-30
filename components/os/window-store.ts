@@ -27,6 +27,16 @@ export type WindowState = {
 
 const RECTS_KEY = "os:window-rects"
 
+/**
+ * Runs before first paint (see InlineScript). Saved geometry lives in
+ * localStorage, so the server renders every window at its default spot; this
+ * pins each window to its saved one with an !important rule. A window stops
+ * matching the rule once it renders from the browser's state (`data-placed`,
+ * see Window), which already holds the same geometry, so nothing jumps.
+ * Windows hydrate at different times (route slots stream), hence per window.
+ */
+export const windowRectsScript = `try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(RECTS_KEY)})||"{}"),c="",k,v,n=function(x){return typeof x=="number"&&isFinite(x)};for(k in r){v=r[k];if(v&&n(v.x)&&n(v.y)&&n(v.width)&&n(v.height))c+='.os-window[data-window="'+CSS.escape(k)+'"]:not([data-placed]){--win-x:'+v.x+'px!important;--win-y:'+v.y+'px!important;--win-w:'+v.width+'px!important;--win-h:'+v.height+'px!important}'}if(c){var s=document.createElement("style");s.textContent=c;document.head.appendChild(s)}}catch(e){}`
+
 const EMPTY: WindowState = { entries: {}, order: [], rects: {} }
 
 function loadRects(): Record<string, Rect> {

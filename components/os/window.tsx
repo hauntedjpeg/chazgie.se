@@ -111,6 +111,9 @@ export function Window({
   const visible = entry ? entry.open && !entry.minimized : defaultOpen
   const focused = visible && focusedId === id
   const maximized = !!entry?.maximized
+  // Rendering from the browser's state (saved geometry included), not the
+  // server snapshot used while hydrating. Releases windowRectsScript's rule.
+  const placed = state !== windowStore.getServer()
   const z = Math.max(state.order.indexOf(id), 0)
 
   useEffect(() => {
@@ -152,6 +155,7 @@ export function Window({
       data-window={id}
       data-focused={focused || undefined}
       data-maximized={maximized || undefined}
+      data-placed={placed || undefined}
       style={{
         ...geometry(
           id,
