@@ -7,12 +7,24 @@
   --container-content: 72rem;
   --container-prose: 42rem;
   --container-wide: 56rem;
+  /* Height reserved for the fixed menubar; the desktop starts below it. */
+  --spacing-menubar: 4.75rem;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+  /* The page never scrolls; each window scrolls its own content. */
+  html,
+  body {
+    overflow: hidden;
+  }
+
+  [data-window-dragging] {
+    user-select: none;
+
+    /* Embedded frames would swallow the pointer mid-drag. */
+    & iframe {
+      pointer-events: none;
+    }
   }
 
   ::selection {
@@ -31,7 +43,8 @@
   max-width: var(--container-content);
   padding-inline: --spacing(5);
 
-  @media (width >= 48rem) {
+  /* Sized by the window it sits in, not the viewport. */
+  @container (width >= 48rem) {
     padding-inline: --spacing(8);
   }
 }
@@ -55,7 +68,7 @@
     [full-end];
   row-gap: --spacing(6);
 
-  @media (width >= 48rem) {
+  @container (width >= 48rem) {
     --gutter: --spacing(8);
   }
 
@@ -155,6 +168,104 @@
 
   & td {
     @apply text-ink-subtle tabular-nums;
+  }
+}
+
+/*
+ * Desktop windows. <Window> sets --win-x/y/w/h (px once moved, a centered
+ * default before). Phones get full-screen windows, one at a time.
+ */
+/*
+ * Window geometry variables don't inherit: changing them only restyles the
+ * window frame, not every element inside it.
+ */
+@property --win-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --win-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --win-w {
+  syntax: "*";
+  inherits: false;
+}
+@property --win-h {
+  syntax: "*";
+  inherits: false;
+}
+
+.os-window {
+  position: absolute;
+  inset: 0;
+  /* The window layer is click-through; windows themselves take input. */
+  pointer-events: auto;
+  /* Changes inside a window never re-lay out the rest of the desktop. */
+  contain: layout style;
+  /* Moves, resizes and zooms must track the pointer exactly: never ease them. */
+  transition: none;
+
+  @media (width >= 48rem) {
+    inset: auto;
+    /* min() keeps windows reachable after the viewport shrinks. */
+    left: min(var(--win-x), 100% - 6rem);
+    top: min(var(--win-y), 100% - 2.75rem);
+    width: min(var(--win-w), 100%);
+    height: min(var(--win-h), 100%);
+
+    &[data-maximized] {
+      left: --spacing(2);
+      top: 0;
+      width: calc(100% - --spacing(4));
+      height: calc(100% - --spacing(2));
+    }
+  }
+
+  @media (width < 48rem) {
+    &:not([data-focused]) {
+      display: none;
+    }
+  }
+}
+
+/* Wallpapers, chosen from the desktop's right-click menu. */
+.os-desktop {
+  background:
+    radial-gradient(
+      at 15% 10%,
+      var(--color-surface-brand-subtle),
+      transparent 55%
+    ),
+    radial-gradient(
+      at 85% 95%,
+      var(--color-surface-accent-subtle),
+      transparent 50%
+    ),
+    var(--color-surface-app);
+
+  :root[data-wallpaper="dusk"] & {
+    background:
+      radial-gradient(
+        at 75% 15%,
+        color-mix(in oklab, var(--color-surface-brand) 45%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        at 10% 90%,
+        color-mix(in oklab, var(--color-surface-accent) 40%, transparent),
+        transparent 60%
+      ),
+      var(--color-surface-muted);
+  }
+
+  :root[data-wallpaper="grid"] & {
+    background: radial-gradient(var(--color-alpha-5) 1px, transparent 1.5px) 0
+      0 / 24px 24px var(--color-surface-subtle);
+  }
+
+  :root[data-wallpaper="plain"] & {
+    background: var(--color-surface-muted);
   }
 }
 

@@ -5,8 +5,9 @@ import { SiteNav } from "./site-nav"
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 py-4">
-      <Container>
+    // Fixed over the desktop; only the bar itself takes pointer events.
+    <header className="@container pointer-events-none fixed inset-x-0 top-0 z-40 flex h-menubar items-center">
+      <Container className="pointer-events-auto">
         <SiteNav
           projects={getProjects().map(({ slug, title }) => ({ slug, title }))}
         />

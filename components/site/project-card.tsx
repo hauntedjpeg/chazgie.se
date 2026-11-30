@@ -69,7 +69,7 @@ export function ProjectGrid({
   headingLevel?: "h2" | "h3"
 }) {
   return (
-    <ul className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-8 gap-y-14 @3xl:grid-cols-2">
       {projects.map((project, index) => (
         <li key={project.slug}>
           <ProjectCard

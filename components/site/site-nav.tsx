@@ -1,11 +1,18 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
+import { useSyncExternalStore, type MouseEvent } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 import { SiOverlappingCircles } from "stera-icons"
 
+import {
+  useFocusedWindowId,
+  useWindowActions,
+  useWindowState,
+  windowShortcuts,
+} from "@/components/os/window-manager"
+import { visibleIds } from "@/components/os/window-store"
 import {
   Menubar,
   MenubarContent,
@@ -15,6 +22,7 @@ import {
   MenubarRadioGroup,
   MenubarRadioItem,
   MenubarSeparator,
+  MenubarShortcut,
   MenubarTrigger,
 } from "@/components/ui/menubar"
 import { site } from "@/lib/site"
@@ -32,9 +40,15 @@ const linkClass = "cursor-pointer aria-[current=page]:bg-surface-muted"
 
 const subscribe = () => () => {}
 
+const isModified = (event: MouseEvent) =>
+  event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+
 export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
   const pathname = usePathname()
   const { theme, setTheme } = useTheme()
+  const windows = useWindowState()
+  const focusedId = useFocusedWindowId()
+  const actions = useWindowActions()
   // The stored theme is only known in the browser.
   const mounted = useSyncExternalStore(
     subscribe,
@@ -43,15 +57,29 @@ export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
   )
   const currentTheme = mounted ? theme : undefined
 
+  const focused = focusedId ? windows.entries[focusedId] : undefined
+  // Open windows for the Window menu, minimized ones included.
+  const openWindows = windows.order
+    .map((id) => windows.entries[id])
+    .filter((entry) => entry?.mounted && entry.open)
+    .toReversed()
+  const hasWindows = visibleIds(windows).length > 0
+
   const inSection = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`)
 
+  // Real links (middle-click and ⌘-click still work), opened as windows.
   const pageLink = (href: string, label: string) => (
     <MenubarItem
       key={href}
       className={linkClass}
       aria-current={pathname === href ? "page" : undefined}
       render={<Link href={href} />}
+      onClick={(event) => {
+        if (isModified(event)) return
+        event.preventDefault()
+        actions.open(href)
+      }}
     >
       {label}
     </MenubarItem>
@@ -64,7 +92,7 @@ export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
     >
       <Menubar
         aria-label="Main"
-        className="w-auto rounded-none bg-transparent p-0 shadow-none ring-0"
+        className="w-auto min-w-0 rounded-none bg-transparent p-0 shadow-none ring-0"
       >
         {/* 1. Site options */}
         <MenubarMenu>
@@ -100,7 +128,7 @@ export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
             {site.name.split(" ")[0]}
           </MenubarTrigger>
           <MenubarContent>
-            {pageLink("/", "Home")}
+            {pageLink("/", "Welcome")}
             {pageLink("/about", "About me")}
             <MenubarSeparator />
             <MenubarItem
@@ -137,15 +165,85 @@ export function SiteNav({ projects }: { projects: readonly NavProject[] }) {
             )}
           </MenubarContent>
         </MenubarMenu>
+
+        {/* 4. Window */}
+        <MenubarMenu>
+          {/* Phones show one full-screen window at a time; no window management. */}
+          <MenubarTrigger className={cn(triggerClass, "max-sm:hidden")}>
+            Window
+          </MenubarTrigger>
+          <MenubarContent className="max-w-72">
+            <MenubarItem
+              disabled={!focusedId}
+              onClick={() => focusedId && actions.minimize(focusedId)}
+            >
+              Minimize
+              <MenubarShortcut>{windowShortcuts.minimize}</MenubarShortcut>
+            </MenubarItem>
+            <MenubarItem
+              disabled={!focusedId}
+              onClick={() => focusedId && actions.toggleZoom(focusedId)}
+            >
+              {focused?.maximized ? "Restore" : "Zoom"}
+              <MenubarShortcut>{windowShortcuts.zoom}</MenubarShortcut>
+            </MenubarItem>
+            <MenubarItem
+              disabled={!focusedId}
+              onClick={() => focusedId && actions.close(focusedId)}
+            >
+              Close
+              <MenubarShortcut>{windowShortcuts.close}</MenubarShortcut>
+            </MenubarItem>
+            <MenubarSeparator />
+            <MenubarItem disabled={!hasWindows} onClick={actions.cycle}>
+              Next window
+              <MenubarShortcut>{windowShortcuts.cycle}</MenubarShortcut>
+            </MenubarItem>
+            <MenubarItem disabled={!hasWindows} onClick={actions.cascade}>
+              Cascade
+            </MenubarItem>
+            <MenubarItem disabled={!hasWindows} onClick={actions.tile}>
+              Tile
+            </MenubarItem>
+            <MenubarItem disabled={!hasWindows} onClick={actions.closeAll}>
+              Close all
+            </MenubarItem>
+            {openWindows.length > 0 && (
+              <>
+                <MenubarSeparator />
+                <MenubarRadioGroup
+                  value={focusedId}
+                  onValueChange={(id) => actions.focus(id as string)}
+                >
+                  <MenubarLabel>Open windows</MenubarLabel>
+                  {openWindows.map((entry) =>
+                    entry ? (
+                      <MenubarRadioItem
+                        key={entry.id}
+                        value={entry.id}
+                        closeOnClick
+                      >
+                        <span className="truncate">{entry.title}</span>
+                        {entry.minimized ? (
+                          <MenubarShortcut>Minimized</MenubarShortcut>
+                        ) : null}
+                      </MenubarRadioItem>
+                    ) : null
+                  )}
+                </MenubarRadioGroup>
+              </>
+            )}
+          </MenubarContent>
+        </MenubarMenu>
       </Menubar>
 
-      {/* 4–5. Right side: search + visitor's local time */}
+      {/* Right side: search + visitor's local time */}
       <div className="ml-auto flex items-center gap-1">
         <SiteSearch
           projects={projects}
           className="flex items-center rounded-full p-2 text-ink-subtler outline-hidden hover:bg-alpha-3 hover:text-ink focus-visible:ring-3 focus-visible:ring-ring"
         />
-        <LocalTime className="px-2.5 st-label-md-medium text-ink-subtler" />
+        <LocalTime className="px-2.5 st-label-md-medium whitespace-nowrap text-ink-subtler" />
       </div>
     </nav>
   )

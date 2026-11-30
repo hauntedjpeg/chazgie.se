@@ -31,9 +31,9 @@ export function Figure({
 }
 
 const columns = {
-  1: "sm:grid-cols-1",
-  2: "sm:grid-cols-2",
-  3: "sm:grid-cols-3",
+  1: "@2xl:grid-cols-1",
+  2: "@2xl:grid-cols-2",
+  3: "@2xl:grid-cols-3",
 } as const
 
 /** A responsive grid of <Image> children, wider than the text column. */

@@ -12,7 +12,7 @@ export function StatGrid({
     <dl
       data-width="wide"
       className={cn(
-        "grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-border-subtle inset-ring inset-ring-border-subtle sm:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]",
+        "grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-border-subtle inset-ring inset-ring-border-subtle @2xl:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]",
         className
       )}
     >

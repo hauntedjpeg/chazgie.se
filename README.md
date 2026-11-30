@@ -1,6 +1,6 @@
 # chazgie.se
 
-Portfolio site for Chaz Giese. Next.js (App Router) with case studies written in MDX, styled with [Stera UI](https://ui.stera.sh) and [Stera Icons](https://stera.sh).
+Portfolio site for Chaz Giese, built as a small desktop OS: a menubar on top, a desktop with icons, and every page opening as a window you can move, resize, minimize, zoom and close. Next.js (App Router) with case studies written in MDX, styled with [Stera UI](https://ui.stera.sh) and [Stera Icons](https://stera.sh).
 
 ## Develop
 
@@ -30,7 +30,7 @@ company: Example Co. # optional
 year: 2025
 cover: /projects/<slug>/cover.png
 coverAlt: Describe the cover image.
-featured: true # optional, default false; featured projects appear on the home page
+featured: true # optional, default false; featured projects appear in the Welcome window
 order: 1 # manual sort, ascending
 tags: [Design systems] # optional
 links: # optional
@@ -59,16 +59,34 @@ You can use these components in any project file without importing them:
 ## Structure
 
 ```
-app/                  routes, metadata, sitemap, robots, OG images
+app/                  route owners: URLs, metadata, 404s, sitemap, robots, OG images
+app/@welcome …        window content, one parallel-route slot per app
 app/ui/               Stera UI style partials (colors, typography)
+components/os/        desktop, windows, window manager, icons, wallpapers
 components/ui/        Stera UI registry components (add more with `pnpm dlx stera-ui@latest add <name>`)
 components/mdx/       components available inside MDX
-components/site/      header, menubar nav, footer, cards
+components/site/      menubar nav, search, cards
 content/projects/     case studies (MDX)
 lib/                  content queries, site config, helpers
 ```
 
 Site copy (bio, experience, links) lives in [`lib/site.ts`](lib/site.ts).
+
+### How the windows work
+
+- **One slot per app.** `app/@welcome`, `@about`, `@projects` and `@project` are [parallel routes](https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes). On client-side navigation a slot keeps showing its last page even when the URL moves elsewhere, which is what lets several windows stay open. After a full reload, only the window matching the URL comes back (the other slots render their `default.tsx`, which is `null`).
+- **Every case study gets its own window.** A slot holds one page, so [`project-windows.tsx`](components/os/project-windows.tsx) keeps each case study's rendered content once it loads, and `app/@project/layout.tsx` renders one window per case study opened (`project:<slug>`). Switching between them never remounts one, so each keeps its scroll position.
+- **The URL is the focused window.** Clicking a window, closing it or cycling moves the URL to the window on top (`router.replace`). Opening one pushes its URL. Back and forward reopen windows.
+- **`children` owns URLs.** `app/page.tsx`, `app/about/page.tsx` and so on render nothing. They exist so metadata, OG images, the sitemap and real 404s keep working. `app/not-found.tsx` renders the "Not found" window.
+- **State** lives in [`components/os/window-store.ts`](components/os/window-store.ts): open, minimized, zoomed and stacking order per window, plus sizes and positions, which are saved in `localStorage`. The wallpaper choice is saved too and applied before first paint.
+- **Layout inside a window follows the window, not the viewport.** Use container-query variants (`@2xl:`, `@3xl:`) in window content instead of `sm:`/`md:`.
+- **Phones** (under 48rem) get one full-screen window at a time.
+
+To add a new app: add its id and default size to [`window-registry.ts`](components/os/window-registry.ts), create `app/@<slot>/<path>/page.tsx` wrapping its content in `<Window>` plus a `default.tsx` returning `null`, add a metadata-only `app/<path>/page.tsx`, and render the slot in `app/layout.tsx`.
+
+### Window shortcuts
+
+Browsers reserve ⌘W and ⌘M, so window shortcuts use ⌥ (Alt): ⌥W close, ⌥M minimize, ⌥Z zoom, ⌥\` next window. ⌘K opens search.
 
 ## Deploy
 

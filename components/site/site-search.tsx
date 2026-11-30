@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import { SiSearch } from "stera-icons"
 
@@ -17,13 +16,18 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command"
+import {
+  useWindowActions,
+  useWindowState,
+} from "@/components/os/window-manager"
+import { topId, visibleIds } from "@/components/os/window-store"
 import { site } from "@/lib/site"
 
 import type { NavProject } from "./site-nav"
 import { themeOptions } from "./theme-options"
 
 const pages = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Welcome" },
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
 ] as const
@@ -36,7 +40,10 @@ export function SiteSearch({
   className?: string
 }) {
   const [open, setOpen] = useState(false)
-  const router = useRouter()
+  const actions = useWindowActions()
+  const windows = useWindowState()
+  const top = topId(windows)
+  const hasWindows = visibleIds(windows).length > 0
   const { theme, setTheme } = useTheme()
 
   // ⌘K / Ctrl+K toggles the palette from anywhere.
@@ -56,7 +63,8 @@ export function SiteSearch({
     setOpen(false)
     action()
   }
-  const go = (href: string) => run(() => router.push(href))
+  /** Pages and projects open as windows. */
+  const go = (href: string) => run(() => actions.open(href))
   const visit = (href: string) =>
     run(() => window.open(href, "_blank", "noopener,noreferrer"))
 
@@ -101,6 +109,37 @@ export function SiteSearch({
                     {project.title}
                   </CommandItem>
                 ))}
+              </CommandGroup>
+            )}
+
+            {hasWindows && (
+              <CommandGroup heading="Window">
+                {top ? (
+                  <CommandItem
+                    value="window close current"
+                    onSelect={run(() => actions.close(top))}
+                  >
+                    Close {windows.entries[top]?.title || "window"}
+                  </CommandItem>
+                ) : null}
+                <CommandItem
+                  value="window cascade arrange"
+                  onSelect={run(actions.cascade)}
+                >
+                  Cascade windows
+                </CommandItem>
+                <CommandItem
+                  value="window tile arrange"
+                  onSelect={run(actions.tile)}
+                >
+                  Tile windows
+                </CommandItem>
+                <CommandItem
+                  value="window close all"
+                  onSelect={run(actions.closeAll)}
+                >
+                  Close all windows
+                </CommandItem>
               </CommandGroup>
             )}
 

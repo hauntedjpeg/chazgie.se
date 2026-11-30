@@ -24,7 +24,7 @@ export function Heading({
     <Tag
       id={id}
       className={cn(
-        "group/heading font-heading relative scroll-mt-24 text-ink",
+        "group/heading font-heading relative scroll-mt-6 text-ink",
         styles[Tag],
         className
       )}

@@ -5,7 +5,10 @@ import {
   Zalando_Sans_SemiExpanded,
 } from "next/font/google"
 
-import { Footer } from "@/components/site/footer"
+import { Desktop } from "@/components/os/desktop"
+import { InlineScript } from "@/components/os/inline-script"
+import { wallpaperScript } from "@/components/os/wallpaper"
+import { WindowManager } from "@/components/os/window-manager"
 import { Header } from "@/components/site/header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/lib/site"
@@ -63,14 +66,27 @@ export const viewport: Viewport = {
   ],
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * The OS shell: menubar on top, desktop below. Each route renders into its own
+ * parallel-route slot as a window, and a slot keeps its window while you move
+ * between URLs, so several windows can be open at once. `children` owns URLs,
+ * metadata and 404s; it renders nothing except the 404 window.
+ */
+export default function RootLayout({
+  children,
+  welcome,
+  about,
+  projects,
+  project,
+}: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
       className={`${zalandoSansSemiexpanded.variable} ${zalandoSans.variable} ${geistMono.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="h-full">
+        <InlineScript html={wallpaperScript} />
         <ThemeProvider storageKey="theme">
           <a
             href="#main"
@@ -79,10 +95,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <Header />
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          <Desktop>
+            {welcome}
+            {about}
+            {projects}
+            {project}
             {children}
-          </main>
-          <Footer />
+          </Desktop>
+          <WindowManager />
         </ThemeProvider>
       </body>
     </html>
